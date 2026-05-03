@@ -79,12 +79,29 @@
 <script>
     // Edit your recommendations here!
     const recs = [
-        { type: "Book", title: "Atomic Habits", link: "https://jamesclear.com" },
-        { type: "Podcast", title: "The Daily", link: "https://www.nytimes.com/column/the-daily" },
-        { type: "YouTube", title: "Ali Abdaal", link: "https://www.youtube.com/c/aliabdaal" },
-        { type: "Book", title: "Deep Work", link: "https://calnewport.com" },
-        { type: "Podcast", title: "Huberman Lab", link: "https://www.hubermanlab.com/" }
+        // Books
+        { type: "Book", title: "Atomic Habits by James Clear", link: "https://jamesclear.com" },
+        { type: "Book", title: "Slow Productivity by Cal Newport", link: "https://calnewport.com" },
+        { type: "Book", title: "Limitless by Jim Kwik", link: "https://jimkwik.com" },
+        
+        // Podcasts
+        { type: "Podcast", title: "Stuff You Should Know", link: "https://iheart.com" },
+        { type: "Podcast", title: "99% Invisible (Design & Architecture)", link: "https://99percentinvisible.org" },
+        { type: "Podcast", title: "Huberman Lab (Science & Health)", link: "https://hubermanlab.com" },
+        { type: "Podcast", title: "Philosophize This!", link: "https://www.philosophizethis.org/" },
+        
+        // YouTube Channels
+        { type: "YouTube", title: "Veritasium (Science & Engineering)", link: "https://www.youtube.com/@veritasium" },
+        { type: "YouTube", title: "TED-Ed (Animated Lessons)", link: "https://youtube.com" },
+        { type: "YouTube", title: "CrashCourse (History, Biology, & More)", link: "https://youtube.com" },
+        { type: "YouTube", title: "Kurzgesagt – In a Nutshell", link: "https://youtube.com" },
+        
+        // Websites & Resources
+        { type: "Web", title: "Khan Academy (Free Courses)", link: "https://www.khanacademy.org/" },
+        { type: "Web", title: "Duolingo (Language Learning)", link: "https://duolingo.com" },
+        { type: "Web", title: "Project Gutenberg (60,000+ Free E-books)", link: "https://gutenberg.org" }
     ];
+
 
     function getRecommendation() {
         const random = recs[Math.floor(Math.random() * recs.length)];
