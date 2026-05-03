@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #37352f;
+            --accent-color: #2383e2;
+            --secondary-text: #787774;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #191919;
+                --text-color: #ffffff;
+                --accent-color: #2eaadc;
+                --secondary-text: #9b9b9b;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        #widget-container {
+            width: 100%;
+            max-width: 280px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(120, 119, 116, 0.2);
+        }
+        #type {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 8px;
+        }
+        #title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            min-height: 2.4em;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="widget-container">
+    <div id="type">Recommendation</div>
+    <div id="title">Ready for something new?</div>
+    <a id="link" href="#" target="_blank" style="display:none;">Open Link →</a>
+    <button onclick="getRecommendation()">Surprise Me</button>
+</div>
+
+<script>
+    // Edit your recommendations here!
+    const recs = [
+        { type: "Book", title: "Atomic Habits", link: "https://jamesclear.com" },
+        { type: "Podcast", title: "The Daily", link: "https://www.nytimes.com/column/the-daily" },
+        { type: "YouTube", title: "Ali Abdaal", link: "https://www.youtube.com/c/aliabdaal" },
+        { type: "Book", title: "Deep Work", link: "https://calnewport.com" },
+        { type: "Podcast", title: "Huberman Lab", link: "https://www.hubermanlab.com/" }
+    ];
+
+    function getRecommendation() {
+        const random = recs[Math.floor(Math.random() * recs.length)];
+        document.getElementById('type').innerText = random.type;
+        document.getElementById('title').innerText = random.title;
+        const linkEl = document.getElementById('link');
+        linkEl.href = random.link;
+        linkEl.style.display = "block";
+    }
+</script>
+</body>
+</html>
+
